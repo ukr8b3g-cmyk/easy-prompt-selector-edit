@@ -6,15 +6,15 @@ A fork of [Easy Prompt Selector](https://github.com/blue-pen5805/sdweb-easy-prom
 
 ## Screenshots
 
-The included **Example** dictionary is shown in a standalone Gradio session with Japanese labels.
+The included **Example** dictionary is shown in a standalone Gradio session with English labels.
 
 **Select tags**
 
-![Example dictionary in normal mode with its Lighting and Composition tag groups](docs/tag-selection.png)
+![Example dictionary in normal mode with its Lighting and Composition tag groups](docs/tag-selection-en.png)
 
 **Edit a tag in place**
 
-![Soft daylight selected, with its label and prompt text fields below the tag row in the Lighting group](docs/inline-tag-editor.png)
+![Soft daylight selected, with its label and prompt text fields below the tag row in the Lighting group](docs/inline-tag-editor-en.png)
 
 ## Install
 
