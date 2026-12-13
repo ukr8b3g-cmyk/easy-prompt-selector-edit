@@ -67,6 +67,14 @@
 .epse .epse-flag {font-size:13px;margin-left:auto}
 .epse .epse-grid {align-content:flex-start;border:1px solid var(--eps-line);border-radius:7px;padding:10px;gap:6px}
 .epse .epse-group {flex:1 1 calc(50% - 6px);min-width:min(300px,100%);flex-direction:column;padding-bottom:6px;gap:7px}
+.epse .epse-group:has(> .epse-children > .epse-group:nth-child(3 of .epse-group)) {flex-basis:100%}
+.epse .epse-group:has(> .epse-children > .epse-group:nth-child(3 of .epse-group)) > .epse-children > .epse-group {
+  flex-basis:max(300px,calc(25% - 6px));
+}
+.epse .epse-subgroup-break {display:none}
+.epse .epse-children:has(> .epse-group:nth-child(3 of .epse-group)) > .epse-subgroup-break {
+  display:block;flex:0 0 100%;height:0;margin-bottom:-6px;
+}
 .epse .epse-head,.epse .epse-children {width:100%}
 .epse .epse-add {border:1px dashed currentColor;background:transparent;color:var(--eps-fg)}
 .epse .epse-add-form {

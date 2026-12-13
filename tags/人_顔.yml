@@ -1,0 +1,319 @@
+目:
+  色:
+    黒: black eyes
+    白: white eyes
+    赤: red eyes
+    青: blue eyes
+    緑: green eyes
+    紫: purple eyes
+    銀色: silver eyes
+    金色: golden eyes
+    灰色: gray eyes
+    水色: aqua eyes
+    茶色: brown eyes
+    ピンク: pink eyes
+    オレンジ: orange eyes
+    オッドアイ: heterochromia
+    グラデーションアイ: gradient eyes
+    金眼: yellow eyes
+  状態:
+    半目: half-closed eyes
+    閉じた目: closed eyes
+    レイプ目: empty eyes
+    上向きの目（アヘ顔）: rolling eyes
+    片目を閉じる（ウインク）: one eye closed (winking)
+耳:
+  エルフ耳: elf ears
+  ケモミミ: animal ears
+  ネコミミ: cat ears
+  キツネ耳: fox ears
+  つけ耳（ウサギ耳等）: fake animal ears
+表情:
+  笑い: smile
+  悲しい笑い: sad smile
+  邪悪な笑い: evil smile
+  天使の笑い: angelic smile
+  笑い（強制）: forced smile
+  蠱惑的な笑み: seductive smile
+  歯を見せる笑い: grin
+  歯を見せる笑い(邪悪): evil grin
+  ニヤニヤ: smirk
+  怒り: angry
+  悲しみ: sad
+  泣く: crying
+  涙: tears
+  恐怖: scared
+  真剣: serious
+  イライラ: annoyed
+  闇堕ち: dark persona
+  ドヤ顔: doyagao
+  頬染め: blush
+  頬染め(強): full-face blush
+  退屈: bored
+  罪悪感: guilt
+  無感情: expressionless
+  決意: determined
+  キス顔: incoming kiss
+  失望: disappointed
+  軽蔑: disdain
+  嫉妬: envy
+  嫌悪: disgust
+  困惑: confused
+  困り眉: troubled eyebrows
+  怒り眉: v-shaped eyebrows
+  羞恥: embarrassed
+  いたずら顔: naughty
+  眠気: sleepy
+  笑い方:
+    大笑い: Burst into laughter
+    楽しそうにクスクス笑う: Chuckle amusingly
+    心から笑う: Heartily laugh
+    喜びで笑う: Laughing with joy
+    喜びに溢れて笑う: Beam with laughter
+    笑いをこらえきれない: Uncontrollable giggle
+    爆笑: Uproarious laughter
+    大きくニッコリ笑う: Grin widely
+    からかうような忍び笑い: Teasing snicker
+    広く笑顔: Smile broadly
+    突然笑い出す: Burst out laughing
+    腹を抱えて笑う: Be in stitches
+    明るいクスクスと笑う: Lighthearted giggle
+    鼻で笑う: Snorting with laughter
+    生意気なにっこり笑い: Cheeky smirk
+    口笛を吹きながら笑う: Whistle laugh
+    笑い崩れる: Crack up laughing
+    他人にうつるような笑い: Infectious laughter
+    押し殺した笑い、笑いをこらえる: stifled laugh
+  明るい笑顔:
+    晴れやかな笑顔: Radiant smile
+    にっこりとした顔: Beaming face
+    快活なにっこり笑い: Cheerful grin
+    キラキラと輝く目: Gleaming eyes
+    明るい表情: Bright expression
+    暖かい歓迎: Warm welcome
+    陽気な性格: Sunny disposition
+    泡立つような明るさ: Bubbly personality
+    生き生きとした振る舞い: Vivacious demeanor
+    輝く視線: Sparkling gaze
+    明るい雰囲気: Lighthearted vibe
+    嬉しい笑い: Gleeful laughter
+    輝く顔色: Shining countenance
+    楽観的な表情: Optimistic outlook
+    喜びに満ちた輝き: Joyful glow
+    飛び跳ねるような笑顔: Exuberant grin
+    エネルギッシュな熱意: Energetic enthusiasm
+    愛想のいい笑顔: Genial smile
+    なんでもない、幸せそうな顔: Happy-go-lucky look
+    楽しい様子: Delightful demeanor
+    幸せな表情: happy
+  喜び:
+    喜びに満ちた笑顔: Joyous smile
+    興奮で目が輝く: Bright-eyed excitement
+    大喜びの表情: Overjoyed expression
+    歓喜に満ちた顔つき: Glee-filled look
+    得意満面の笑み: Elated smirk
+    喜び溢れる笑い声: Delighted laughter
+    活気に満ちた笑顔: Exuberant smile
+    狂喜のにっこりとした笑顔: Ecstatic grin
+    耳から耳まで広がる笑顔: Grinning from ear to ear
+    喜びで輝く目: Gleaming eyes of happiness
+    勝ち誇った顔つき: Jubilant look
+    至福の笑顔: Blissful smile
+    魅了された表情: Enraptured expression
+    大喜びで嬉しそうな顔つき: Thrilled to bits look
+    とても喜びに満ちた表情: Tickled pink expression
+    喜びに満ちた目: Pleasure-filled eyes
+    大変満足そうな笑み: Pleased as punch grin
+    クリスマスの朝の子供のような顔つき: Face like a child on Christmas morning
+  悲しみの表情:
+    涙ぐんだ目: Tearful eyes
+    落胆した顔つき: Downcast look
+    悲嘆の表情: Sorrowful expression
+    暗い顔: Gloomy face
+    落胆した笑顔: Crestfallen smile
+    しょんぼりした様子: Glum appearance
+    悲しみに満ちた視線: Doleful look
+    苦しむ顔つき: Pained countenance
+    悲しみに満ちた目: Mournful eyes
+    心が折れるような表情: Heartbroken expression
+    泣きそうな態度: Weepy demeanor
+    失意の表情: Dejected look
+    陰鬱な視線: Somber gaze
+    憂鬱な顔つき: Morose countenance
+    無念な笑顔: Woeful smile
+    悲しみに満ちた表情: Lugubrious expression
+    憂鬱な表情: Depressed look
+    失意の顔色: Bereaved countenance
+    涙で濡れた顔: Tear-streaked face
+    絶望的な態度: Despondent demeanor
+    うつ: depressed
+    絶望: despair
+    悲しみで眉をひそめる: frown
+  泣き顔:
+    泣いている目: Crying eyes
+    すすり泣きの表情: Sobbing look
+    涙目の視線: Teary-eyed gaze
+    泣き顔の表情: Tearful expression
+    すすり泣く顔つき: Weeping countenance
+    激しく泣いている顔: Sob-stricken face
+    涙でびしょ濡れの顔つき: Tear-drenched countenance
+    大声で泣いている様子: Bawling demeanor
+    泣きべそをかいている顔つき: Lachrymose look
+    涙で覆われた顔: Teardrop-covered face
+    泣いている顔つき: Crying countenance
+    泣きつくような訴え: Whimpering appeal
+    動揺し泣いている表情: Distraught expression
+    慰められずに泣いている: Inconsolable weeping
+    悲痛な泣き声と顔: Wailing face
+    鼻をすすり泣く顔つき: Sniveling look
+    涙で溢れる顔: Tear-flooded face
+    泣いて笑う顔: Blubbering smile
+    すすり泣きで声が詰まる表情: Sob-choked expression
+    すすり泣く: sobbing
+    涙目: water eye
+  切ない表情:
+    痛むような表情: Pained expression
+    物思いにふける顔つき: Wistful look
+    哀愁を帯びた視線: Melancholic gaze
+    悲哀を帯びた顔つき: Sorrowful countenance
+    心を引き裂くような眉間の皺: Heart-rending frown
+    荒涼とした振る舞い: Desolate demeanor
+    胸を打つような表情: Poignant look
+    忘れられない視線: Haunting gaze
+    憧れの眼差し: Longing eyes
+    虚ろな笑顔: Hollow smile
+    苦悩の顔: Anguished face
+    厳格な顔: Stark countenance
+    悲痛な表情: Plaintive expression
+    見捨てられたような顔つき: Forlorn look
+    絶望的な視線: Despairing gaze
+    悲劇的な顔つき: Tragic countenance
+    悲哀を帯びた様子: Mournful appearance
+    後悔に満ちた目: Regretful eyes
+    苦しげな顔つき: Distressed look
+    痛みの表情: pain
+  怒った表情:
+    怒った視線: Angry stare
+    激怒した表情: Furious look
+    怒り狂っている表情: Fuming expression
+    激怒した顔つき: Enraged countenance
+    激怒した視線: Irate glare
+    イラっとした顔つき: Annoyed grimace
+    怒りに満ちた視線: Wrathful gaze
+    眉間にしわを寄せた顔: Scowling face
+    眉をしかめた顔つき: Frowning look
+    激怒した態度: Incensed demeanor
+    怒りにもえる顔つき: Seething countenance
+    怒り狂った様子: Raging appearance
+    憤慨した視線: Indignant glance
+    怒りに髪を逆立てる表情: Bristling with anger look
+    にらんでいる目: Glaring eyes
+    極度にイライラした顔つき: Exasperated look
+    怒りを更に増した表情: Aggravated expression
+    腹を立てている顔: Pissed off face
+  激怒:
+    憤慨した顔つき: Livid look
+    猛烈な怒りの目: Raging eyes
+    憤慨している顔: Seething face
+    怒り狂った顔つき: Wrathful countenance
+    大声で叫ぶ瞬間: Bellowing outburst
+    怒りで眉間にしわを寄せる: Scowling in rage
+    爆発的な怒り: Explosive temper
+    怒りに吼える: Roaring in fury
+    激しい怒りの発作: Apoplectic outburst
+    激怒による吐き捨てるような言葉: Furious sputtering
+    激しい怒りの発露: Violent expression of anger
+    素早く怒りを示す顔: Stormy face
+    怒り狂っているような顔つき: Mad with rage look
+    怒りで沸騰しているような表情: Boiling with rage expression
+  不機嫌:
+    不機嫌な顔つき: Grumpy look
+    不快な表情: Unhappy expression
+    すねた顔つき: Sour countenance
+    気まぐれな態度: Moody demeanor
+    イライラした顔: Annoyed face
+    いらいらした表情: Irritated look
+    むっつりした視線: Sullen gaze
+    素っ気ない表情: Peevish expression
+    ぶつぶつ不満を言う顔つき: Grumbling countenance
+    苦い笑顔: Bitter smile
+    腹の立った目: Resentful eyes
+    拗ねた表情: Sulky look
+    不満顔: Disgruntled expression
+    こわばった顔: Dour countenance
+    ふくれっつら: Pouty face
+    せっかちな態度: Impatient demeanor
+    不安定な視線: Unsettled gaze
+    満足できない表情: Unsatisfied expression
+    イラついた顔つき: Irked look
+    気性が荒い視線: Bad-tempered glare
+    動揺する: upset
+    不満な表情 欲求不満: frustrated
+    拗ねた顔: sulking
+  眉・目元:
+    （痛みや嫌悪、不快感で）眉をひそめる: grimace
+    眉間にしわ: furrowed brow
+    片眉を上げた表情: raised eyebrow
+  驚き・緊張:
+    （不意にロマンチックな状況になって）慌てる顔: flustered
+    ナーバス、緊張: nervous
+    パニック、慌てる: panicking
+    恐ろしい: horrified
+    恐怖、痛み、苦痛で眉をひそめる、ひるむ: wince
+    驚いた顔: surprised
+    心配する: worried
+    絶叫　叫ぶ: screaming
+    漫画的なびっくり表現: ^^^
+  その他の表情:
+    アヘ顔: ahegao
+    キューブリックの凝視: kubrick stare
+    ふくれっ面: pout
+    レイプ顔: rape face
+    泣く（目を開いて）: crying with eyes open
+    軽い笑顔（モナリザのような）ほほえみ: light smile
+    口角が切り裂かれた笑顔: glasgow smile
+    考える顔: thinking
+    邪悪な表情、悪だくみ: evil
+    寂しい、孤独: lonely
+    酔っ払い、お酒に酔った顔: drunk
+    絶頂: orgasm
+    独善的 前で腕を組むようなドヤ顔　お嬢様のような…: smug
+    疲れた表情: tired
+    病んだ笑顔: crazy smile
+    病んでいる表情: crazy
+    物思いに耽る: pensive
+    嘲る顔？　嘲笑？: troll face
+    羞恥A: shy
+  仕草・演出:
+    ショックや絶望などでモノクロになること: color drain
+    ため息: sigh
+    顔に手を置く。やれやれ顔: facepalm
+    顔に置く: hand_on_own_face
+    指で口角を上げる笑顔: fingersmile
+    震える: trembling
+    怒りマーク💢、青筋: anger vein
+    頬に当てる: hand_on_own_cheek
+  赤面・顔色:
+    青ざめる: turn pale
+    楕円形の頬: blush stickers
+    鼻の上を赤らめる: nose blush
+    鼻血を流す: nosebleed
+口:
+  唇: lip
+  開いた口: open mouth
+  閉じた口: closed mouth
+  歯: teeth
+  出っ歯: buck teeth
+  上の歯: upper teeth
+  丸い歯: round teeth
+  ギザギザ歯: clenched teeth
+  牙: fang
+  舌舐めずり: licking lips
+  舌だし: tongue out
+  長舌: long tongue
+  てへぺろ: tehepero
+  よだれ: saliva
+  波状の口: wavy mouth
+  離れた唇: parted lips
+顔の特徴:
+  泣きぼくろ: mole under eye

@@ -421,6 +421,9 @@
                         drop(children,item.value);
                     }
                     box.append(b,children);
+                    if (parent.lastElementChild?.classList.contains("epse-tag")) {
+                        parent.append(el("span","epse-subgroup-break"));
+                    }
                     parent.append(box);
                     if (wide) nav.append(button(full.slice(1).join(" › ") + " (" + item.value.length + ")", () => reveal(item)));
                 }

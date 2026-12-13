@@ -3,3 +3,6 @@ __pycache__/
 /eps_edit_backups/
 /tags/*
 !/tags/Example.yml
+!/tags/人.yml
+!/tags/人_顔.yml
+!/tags/人_髪.yml

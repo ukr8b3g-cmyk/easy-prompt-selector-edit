@@ -24,7 +24,9 @@ The included **Example** dictionary is shown in a standalone Gradio session with
 
 For a manual install, extract the [release source ZIP](https://github.com/ukr8b3g-cmyk/easy-prompt-selector-edit/releases/latest) into the WebUI's `extensions/` directory. Check that `style.css` and the `scripts/` folder are directly inside the extension folder.
 
-To migrate your dictionaries, copy the old extension's `tags/*.yml` files into this extension's `tags/` folder, then click **↻** beside **Select Tags**. Keep a copy of your dictionaries before updating. The ZIP includes a sample dictionary.
+To migrate your dictionaries, copy the old extension's `tags/*.yml` files into this extension's `tags/` folder, then click **↻** beside **Select Tags**. Before updating, back up your dictionaries, especially any with the same names as the bundled files below.
+
+The release includes **Example** and three Japanese tag dictionaries: **人** (People), **人_顔** (Face and expressions), and **人_髪** (Hair).
 
 ## Use
 
@@ -32,6 +34,7 @@ To migrate your dictionaries, copy the old extension's `tags/*.yml` files into t
 - Clicking a category heading inserts a reference such as `@Example:Lighting@`. The extension chooses a tag from that category at generation time.
 - Click **Edit**, then click a tag to open its fields under the row. Use **+ Tag** or **+ Category** to add items. You can also search, duplicate, move, and reorder entries before clicking **Save**.
 - Use **Import YAML** to preview a pasted or uploaded dictionary before adding it to your draft. Use **Expand** when organising a large dictionary.
+- Groups with several subcategories use the full available width. Their columns wrap on smaller screens.
 
 The editor follows the WebUI's **Localization** setting. It uses Japanese when the WebUI is set to Japanese, and English for all other settings, including **None**. Tag labels and prompt text stay as written in the dictionary. Restart the WebUI after changing the localization.
 
@@ -69,7 +72,9 @@ Forge Neo・reForge向けの [Easy Prompt Selector](https://github.com/blue-pen5
 
 手動導入では、[リリースのソースZIP](https://github.com/ukr8b3g-cmyk/easy-prompt-selector-edit/releases/latest)をWebUIの `extensions/` に展開します。拡張フォルダーの直下に `style.css` と `scripts/` があることを確認してください。
 
-既存の辞書を引き継ぐには、旧版の `tags/*.yml` をこの拡張の `tags/` にコピーし、［タグを選択］の横にある［↻］を押します。拡張を更新する前にも、編集した辞書を別の場所に保存してください。ZIPにはサンプル辞書が入っています。
+既存の辞書を引き継ぐには、旧版の `tags/*.yml` をこの拡張の `tags/` にコピーし、［タグを選択］の横にある［↻］を押します。拡張を更新する前は、特に同梱ファイルと同名の辞書を別の場所に保存してください。
+
+**Example** と、人物向けの **人**、**人_顔**、**人_髪** の3辞書を同梱しています。
 
 ### 使い方
 
@@ -77,6 +82,7 @@ Forge Neo・reForge向けの [Easy Prompt Selector](https://github.com/blue-pen5
 - 分類見出しをクリックすると `@Example:Lighting@` のような参照を挿入します。生成時にその分類からタグを抽選します。
 - ［編集］を押してタグを選ぶと、その行のすぐ下に編集欄が開きます。［＋タグ］や［＋分類］で追加でき、検索・複製・移動・並べ替えをしたあと［保存］で確定します。
 - ［YAML取込］では貼り付けた内容やファイルをプレビューして、下書きに反映できます。件数の多い辞書を整理する場合は［広く表示］を使えます。
+- 「表情」のように小分類が多い分類は、利用できる横幅いっぱいに広がります。画面幅に合わせて列数が変わります。
 
 編集画面はWebUIのロケール設定（**Localization**）に連動します。日本語設定では日本語、それ以外や **None** では英語です。辞書のタグ名や挿入文字列はそのまま表示します。ロケール変更後はWebUIを再起動してください。
 
