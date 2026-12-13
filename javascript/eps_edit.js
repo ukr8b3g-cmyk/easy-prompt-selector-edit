@@ -35,18 +35,34 @@
         const anchor = byId("txt2img_toprow") || byId("txt2img_prompt_container");
         const tools = byId("txt2img_actions_column") || byId("txt2img_tools") || byId("txt2img_prompt_container");
         if (!anchor || !tools || !byId("epse-submit") || byId("epse-panel")) return;
+        const japanese = byId("epse-bridge")?.classList.contains("epse-lang-ja");
+        const t = (ja, en) => japanese ? ja : en;
+        const owned = node => node?.closest(".epse, #epse-bridge");
+        // Host translation packs also walk custom DOM text. Keep them out of this editor.
+        if (typeof canBeTranslated === "function") {
+            const hostCanTranslate = canBeTranslated;
+            canBeTranslated = (node, ...args) => !owned(node.parentElement) && hostCanTranslate(node, ...args);
+        }
+        if (typeof processNode === "function") {
+            const hostLocalizeNode = processNode;
+            processNode = (node, ...args) => {
+                if (!owned(node.nodeType === 1 ? node : node.parentElement)) hostLocalizeNode(node, ...args);
+            };
+        }
         const panel = el("section", "epse");
         panel.id = "epse-panel";
         panel.hidden = true;
+        panel.translate = false;
         anchor.after(panel);
         const controls = el("div", "epse epse-controls");
-        const toggle = button("タグを選択", () => {
+        controls.translate = false;
+        const toggle = button(t("タグを選択", "Select Tags"), () => {
             panel.hidden = !panel.hidden;
             toggle.setAttribute("aria-expanded", String(!panel.hidden));
             if (!panel.hidden && !loaded && !busy) reload();
         }, "epse-open");
         const refresh = button("↻", () => { panel.hidden = false; reload(); });
-        refresh.title = "辞書を再読み込み";
+        refresh.title = t("辞書を再読み込み", "Reload dictionaries");
         refresh.setAttribute("aria-label", refresh.title);
         controls.append(toggle, refresh);
         tools.append(controls);
@@ -100,12 +116,12 @@
                 if (result.error) throw Error(result.error);
                 return result.data;
             }
-            throw Error("応答がありません。再読み込みで保存状態を確認してください。");
+            throw Error(t("応答がありません。再読み込みで保存状態を確認してください。", "No response. Reload the dictionaries to check whether the changes were saved."));
         }
         async function run(task) {
             if (busy) return;
             busy = panel.inert = refresh.disabled = true;
-            tell("読み込み中…");
+            tell(t("読み込み中…", "Loading…"));
             try { await task(); }
             catch (e) { tell(e.message); }
             finally { busy = panel.inert = refresh.disabled = false; }
@@ -122,7 +138,7 @@
             tell(errors.join(" / "));
         }
         function reload(key = name) {
-            if (editing && dirty() && !confirm("未保存の変更を破棄して読み込みますか？")) return render();
+            if (editing && dirty() && !confirm(t("未保存の変更を破棄して読み込みますか？", "Discard unsaved changes and reload?"))) return render();
             run(async () => {
                 const list = await request("list");
                 names = list.names;
@@ -141,7 +157,7 @@
             render();
         }
         function cancel() {
-            if (dirty() && !confirm("未保存の変更を破棄しますか？")) return;
+            if (dirty() && !confirm(t("未保存の変更を破棄しますか？", "Discard unsaved changes?"))) return;
             tree = JSON.parse(original);
             raw = undefined;
             leave();
@@ -149,24 +165,25 @@
         }
         function save(asNew = false) {
             if (addForm?.isConnected) {
-                addForm.querySelector("[role=status]").textContent = "追加するか、入力を取り消してから保存してください。";
+                addForm.querySelector("[role=status]").textContent = t("追加するか、入力を取り消してから保存してください。", "Add or cancel this entry before saving.");
                 addForm.querySelector("input").focus();
                 return;
             }
-            const key = asNew || !name ? prompt("新しい辞書名（拡張子なし）")?.trim() : name;
+            const key = asNew || !name ? prompt(t("新しい辞書名（拡張子なし）", "New dictionary name (without the file extension)"))?.trim() : name;
             if (!key) return;
-            if (asNew && names.includes(key)) return tell("同じ名前の辞書があります。");
+            if (asNew && names.includes(key)) return tell(t("同じ名前の辞書があります。", "A dictionary with this name already exists."));
             run(async () => {
                 const data = await request("save", {name:key, hash:asNew ? "" : hash, tree, raw});
                 accept(key, data);
-                tell(key + " を保存しました。");
+                tell(t(`${key} を保存しました。`, `Saved ${key}.`));
             });
         }
         function restore() {
-            if (!name || !confirm(name + " を前回の保存前に戻しますか？ 下書きは破棄されます。")) return;
+            if (!name || !confirm(t(`${name} を前回の保存前に戻しますか？ 下書きは破棄されます。`,
+                `Restore ${name} to its previous version? The draft will be discarded.`))) return;
             run(async () => {
                 accept(name, await request("restore", {name, hash}));
-                tell("復元しました。");
+                tell(t("復元しました。", "Dictionary restored."));
             });
         }
         function insert(e, value, remove) {
@@ -174,7 +191,7 @@
             if (editing) return;
             const neg = negative || e.ctrlKey || e.metaKey;
             const input = byId(neg ? "txt2img_neg_prompt" : "txt2img_prompt")?.querySelector("textarea");
-            if (!input) return tell("プロンプト欄が見つかりません。");
+            if (!input) return tell(t("プロンプト欄が見つかりません。", "The prompt field was not found."));
             const text = input.value;
             if (remove) {
                 const escaped = value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -202,7 +219,7 @@
             addTrigger = null;
         }
         function addButton(items, category = false, cls = "") {
-            const trigger = button(category ? "＋分類" : "＋タグ", () => {
+            const trigger = button(category ? t("＋分類", "+ Category") : t("＋タグ", "+ Tag"), () => {
                 if (addTrigger === trigger && addForm?.isConnected) {
                     addForm.querySelector("input").focus();
                     return;
@@ -211,17 +228,17 @@
                 const form = addForm = el("div", "epse-add-form");
                 addTrigger = trigger;
                 form.setAttribute("role", "group");
-                form.setAttribute("aria-label", category ? "分類を追加" : "タグを追加");
-                const titleInput = field(category ? "分類名" : "タグの表示名");
-                const valueInput = category ? null : field("挿入する文字列（空欄なら表示名）", "", true);
+                form.setAttribute("aria-label", category ? t("分類を追加", "Add category") : t("タグを追加", "Add tag"));
+                const titleInput = field(category ? t("分類名", "Category name") : t("タグの表示名", "Tag label"));
+                const valueInput = category ? null : field(t("挿入する文字列（空欄なら表示名）", "Prompt text (uses the label if blank)"), "", true);
                 const hint = el("div", "epse-add-message");
                 hint.setAttribute("role", "status");
                 function commit() {
                     const title = titleInput.value.trim();
                     if (!title || items.some(item => item.name === title) || (category && /[:@]/.test(title))) {
-                        hint.textContent = !title ? "名前を入力してください。"
-                            : items.some(item => item.name === title) ? "同じ名前があります。"
-                            : "分類名に : と @ は使えません。";
+                        hint.textContent = !title ? t("名前を入力してください。", "Enter a name.")
+                            : items.some(item => item.name === title) ? t("同じ名前があります。", "This name already exists.")
+                            : t("分類名に : と @ は使えません。", "Category names cannot contain : or @.");
                         titleInput.focus();
                         return;
                     }
@@ -237,7 +254,7 @@
                 }
                 form.append(titleInput);
                 if (valueInput) form.append(valueInput);
-                form.append(button("追加", commit, "epse-accent"), button("取り消し", () => closeAdd(true)), hint);
+                form.append(button(t("追加", "Add"), commit, "epse-accent"), button(t("取り消し", "Cancel"), () => closeAdd(true)), hint);
                 titleInput.addEventListener("keydown", e => {
                     if (e.key !== "Enter" || e.isComposing) return;
                     e.preventDefault();
@@ -257,10 +274,10 @@
             const source = entries().filter(e => moving.includes(e.item));
             if (source.some(({item}) => group(item) && (item.value === target ||
                 entries(item.value).some(e => e.items === target || e.item.value === target || moving.includes(e.item))))) {
-                return tell("親子を同時に移動したり、自分の中に移動したりできません。");
+                return tell(t("親子を同時に移動したり、自分の中に移動したりできません。", "A category cannot be moved into itself or moved together with its contents."));
             }
             const all = target.filter(i => !moving.includes(i)).concat(moving);
-            if (new Set(all.map(i => i.name)).size !== all.length && !all.every(i => i.seq)) return tell("移動先に同じ名前があります。");
+            if (new Set(all.map(i => i.name)).size !== all.length && !all.every(i => i.seq)) return tell(t("移動先に同じ名前があります。", "An item at the destination already has this name."));
             query = "";
             mutate(() => {
                 source.forEach(({item, items}) => items.splice(items.indexOf(item), 1));
@@ -294,8 +311,8 @@
             const index = items.indexOf(item);
             if (picked.length === 1) {
                 editor.append(el("strong", "", path.join(" › ") || name));
-                const title = field(group(item) ? "分類名" : "表示名", item.name);
-                const value = group(item) ? null : field("挿入する文字列", item.value, true);
+                const title = field(group(item) ? t("分類名", "Category name") : t("表示名", "Label"), item.name);
+                const value = group(item) ? null : field(t("挿入する文字列", "Prompt text"), item.value, true);
                 const oldPath = [name,...path,item.name].join(":");
                 let started = false;
                 const change = () => {
@@ -303,10 +320,13 @@
                     item.name = title.value;
                     if (value) item.value = value.value;
                     const node = nodes.get(item);
-                    if (node) node.textContent = item.name || "（名前なし）";
-                    if (!item.name.trim() || items.some(i => i !== item && i.name === item.name)) tell("空欄や重複した名前を修正してください。");
-                    else if (!value && oldPath !== [...[name,...path],item.name].join(":")) tell("旧参照 @" + oldPath + "@ を使ったプロンプトは更新が必要です。");
-                    else if (item.seq && item.name !== item.value) tell("表示名と値が異なるため、この一覧を対応表として保存します。");
+                    if (node) node.textContent = item.name || t("（名前なし）", "(Unnamed)");
+                    if (!item.name.trim() || items.some(i => i !== item && i.name === item.name)) tell(t("空欄や重複した名前を修正してください。", "Fill in blank names and resolve duplicates."));
+                    else if (!value && oldPath !== [...[name,...path],item.name].join(":")) {
+                        tell(t(`旧参照 @${oldPath}@ を使ったプロンプトは更新が必要です。`,
+                            `Update any prompts that use the old reference @${oldPath}@.`));
+                    }
+                    else if (item.seq && item.name !== item.value) tell(t("表示名と値が異なるため、この一覧を対応表として保存します。", "This list will be saved as label–value pairs because the label and prompt text differ."));
                     else tell("");
                     status();
                 };
@@ -316,34 +336,35 @@
                     value.oninput = change;
                     editor.append(value);
                 }
-                editor.append(button("完了", () => { selected.clear(); render(); nodes.get(item)?.focus(); }, "epse-accent"));
+                editor.append(button(t("完了", "Done"), () => { selected.clear(); render(); nodes.get(item)?.focus(); }, "epse-accent"));
                 if (!query) {
-                    if (index) editor.append(button("前へ", () => move(moving,items,items[index-1])));
-                    if (index < items.length-1) editor.append(button("後ろへ", () => move(moving,items,items[index+2])));
+                    if (index) editor.append(button(t("前へ", "Move Up"), () => move(moving,items,items[index-1])));
+                    if (index < items.length-1) editor.append(button(t("後ろへ", "Move Down"), () => move(moving,items,items[index+2])));
                 }
-                editor.append(button("複製", () => {
+                editor.append(button(t("複製", "Duplicate"), () => {
                     const copy = structuredClone(item);
-                    copy.name += " コピー";
+                    copy.name += t(" コピー", " Copy");
                     while (items.some(i => i.name === copy.name)) copy.name += "′";
                     mutate(() => items.splice(index+1,0,copy),copy);
                 }));
                 if (group(item)) {
-                    editor.append(addButton(item.value,true),button("分類を解除", () => {
+                    editor.append(addButton(item.value,true),button(t("分類を解除", "Ungroup"), () => {
                         const rest = items.filter(i => i !== item).concat(item.value);
-                        if (new Set(rest.map(i => i.name)).size !== rest.length) return tell("同名の項目があります。");
+                        if (new Set(rest.map(i => i.name)).size !== rest.length) return tell(t("同名の項目があります。", "There are items with the same name."));
                         mutate(() => items.splice(index,1,...item.value));
                     }));
                 }
-            } else editor.append(el("strong", "", picked.length + "件選択中"));
-            const destinations = [tree], options = [["","移動先…"],["0","分類の外"]];
+            } else editor.append(el("strong", "", t(`${picked.length}件選択中`, `${picked.length} selected`)));
+            const destinations = [tree], options = [["",t("移動先…", "Move to…")],["0",t("分類の外", "Top level")]];
             for (const e of all.filter(e => group(e.item))) {
                 destinations.push(e.item.value);
                 options.push([String(destinations.length-1),[...e.path,e.item.name].join(" › ")]);
             }
-            editor.append(select("移動先", options, "", i => { if (i) move(moving,destinations[i]); }),
-                button("削除", () => {
+            editor.append(select(t("移動先", "Move to"), options, "", i => { if (i) move(moving,destinations[i]); }),
+                button(t("削除", "Delete"), () => {
                     const count = moving.reduce((n,i) => n+(group(i) ? entries(i.value).filter(e => !group(e.item) && !selected.has(e.item)).length : 1),0);
-                    if (confirm("選択した項目を削除しますか？ 分類内を含むタグ " + count + " 件")) {
+                    if (confirm(t(`選択した項目を削除しますか？ 分類内を含むタグ ${count} 件`,
+                        `Delete the selection? Tags affected, including those in categories: ${count}.`))) {
                         mutate(() => picked.forEach(e => e.items.splice(e.items.indexOf(e.item),1)));
                     }
                 }, "epse-danger"));
@@ -362,7 +383,7 @@
                     if (!matches && !isGroup) continue;
                     const full = [...path,item.name];
                     const value = isGroup ? "@" + full.join(":") + "@" : item.value;
-                    const b = button(item.name || "（名前なし）", e => {
+                    const b = button(item.name || t("（名前なし）", "(Unnamed)"), e => {
                         if (!editing) return insert(e,value,false);
                         if (multi || e.ctrlKey || e.metaKey) {
                             if (selected.has(item)) selected.delete(item);
@@ -405,7 +426,7 @@
                 }
             }
             fill(tree,grid,[name]);
-            if (!grid.childElementCount) grid.append(el("span","",needle ? "一致するタグがありません" : "タグがありません"));
+            if (!grid.childElementCount) grid.append(el("span","",needle ? t("一致するタグがありません", "No matching tags") : t("タグがありません", "No tags")));
             if (editing && !needle) drop(grid,tree);
             else grid.ondrop = grid.ondragover = null;
             inspector();
@@ -427,7 +448,7 @@
         }
         function status() {
             const flag = bar.querySelector(".epse-flag");
-            if (flag) flag.textContent = dirty() ? "未保存" : "編集中";
+            if (flag) flag.textContent = dirty() ? t("未保存", "Unsaved") : t("編集中", "Editing");
             const undoButton = bar.querySelector(".epse-undo"), redoButton = bar.querySelector(".epse-redo");
             if (undoButton) undoButton.disabled = !history.length;
             if (redoButton) redoButton.disabled = !redo.length;
@@ -436,7 +457,7 @@
             closeAdd();
             panel.classList.toggle("epse-wide", wide);
             bar.replaceChildren();
-            const dict = select("辞書",names.map(n => [n,n]),name,reload);
+            const dict = select(t("辞書", "Dictionary"),names.map(n => [n,n]),name,reload);
             dict.className = "epse-dict";
             bar.append(dict);
             if (!editing) {
@@ -445,27 +466,27 @@
                 check.type = "checkbox";
                 check.checked = negative;
                 check.onchange = () => { negative = check.checked; };
-                label.append(check,"ネガティブプロンプトに入力");
-                bar.append(label,button("編集", () => { editing = true; tell(""); render(); }));
+                label.append(check,t("ネガティブプロンプトに入力", "Send to negative prompt"));
+                bar.append(label,button(t("編集", "Edit"), () => { editing = true; tell(""); render(); }));
             } else {
-                const search = field("タグを検索", query);
+                const search = field(t("タグを検索", "Search tags"), query);
                 search.type = "search";
                 search.oninput = () => { query = search.value; draw(); };
-                const many = button("複数選択", () => { multi = !multi; selected.clear(); render(); });
+                const many = button(t("複数選択", "Multi-select"), () => { multi = !multi; selected.clear(); render(); });
                 many.setAttribute("aria-pressed", String(multi));
                 bar.append(search,addButton(tree),addButton(tree,true),many,
-                    button("YAML取込", showImport),button(wide ? "閉じる" : "広く表示", () => { wide = !wide; render(); }),
-                    button("元に戻す",()=>undo(history,redo),"epse-undo"),button("やり直す",()=>undo(redo,history),"epse-redo"),
-                    select("その他",[["","その他"],["copy","別名で保存"],["new","新規辞書"],["restore","前回の保存前に戻す"]],"",op => {
+                    button(t("YAML取込", "Import YAML"), showImport),button(wide ? t("閉じる", "Close") : t("広く表示", "Expand"), () => { wide = !wide; render(); }),
+                    button(t("元に戻す", "Undo"),()=>undo(history,redo),"epse-undo"),button(t("やり直す", "Redo"),()=>undo(redo,history),"epse-redo"),
+                    select(t("その他", "More"),[["",t("その他", "More")],["copy",t("別名で保存", "Save As")],["new",t("新規辞書", "New dictionary")],["restore",t("前回の保存前に戻す", "Restore previous version")]],"",op => {
                         render();
                         if (op === "copy") save(true);
                         if (op === "restore") restore();
-                        if (op === "new" && (!dirty() || confirm("下書きを破棄しますか？"))) {
+                        if (op === "new" && (!dirty() || confirm(t("下書きを破棄しますか？", "Discard this draft?")))) {
                             accept("",{tree:[],hash:""});
                             editing = true;
                             render();
                         }
-                    }),el("span","epse-flag"),button("キャンセル",cancel),button("保存",()=>save(),"epse-accent"));
+                    }),el("span","epse-flag"),button(t("キャンセル", "Cancel"),cancel),button(t("保存", "Save"),()=>save(),"epse-accent"));
                 status();
             }
             draw();
@@ -473,30 +494,30 @@
         function showImport() {
             if (importBox) return;
             const box = importBox = el("div","epse-import");
-            const text = field("YAMLを貼り付け", "", true);
+            const text = field(t("YAMLを貼り付け", "Paste YAML"), "", true);
             const file = el("input");
             file.type = "file";
             file.accept = ".yml,.yaml";
             const preview = el("div","epse-children");
             const target = selected.size === 1 ? [...selected][0] : null;
-            const options = [["new","新規辞書"],["add","末尾に追加"],["replace","辞書全体を置換"]];
-            if (target && group(target)) options.push(["group",target.name + " に追加"]);
+            const options = [["new",t("新規辞書", "New dictionary")],["add",t("末尾に追加", "Append")],["replace",t("辞書全体を置換", "Replace dictionary")]];
+            if (target && group(target)) options.push(["group",t(`${target.name} に追加`, `Add to ${target.name}`)]);
             let parsed;
             const invalidate = () => { parsed = null; preview.replaceChildren(); apply.disabled = true; };
-            const mode = select("取込方法",options,"new",invalidate);
+            const mode = select(t("取込方法", "Import mode"),options,"new",invalidate);
             file.onchange = async () => { if (file.files[0]) { text.value = await file.files[0].text(); invalidate(); } };
             text.oninput = invalidate;
             const close = () => { box.remove(); importBox = null; bar.inert = layout.inert = false; tell(""); };
-            const apply = button("下書きに反映", () => {
+            const apply = button(t("下書きに反映", "Apply to Draft"), () => {
                 if (!parsed) return;
                 const op = mode.value;
                 const dest = op === "group" ? target.value : tree;
                 if (op === "add" || op === "group") {
                     const clash = parsed.find(i => dest.some(d => d.name === i.name));
-                    if (clash) return tell("名前が重複しています。変更して再確認してください。 " + clash.name);
+                    if (clash) return tell(t("名前が重複しています。変更して再確認してください。 ", "Rename the duplicate entry and try again: ") + clash.name);
                 }
                 if (op === "new") {
-                    if (dirty() && !confirm("現在の下書きを破棄して新規辞書を作りますか？")) return;
+                    if (dirty() && !confirm(t("現在の下書きを破棄して新規辞書を作りますか？", "Discard the current draft and create a new dictionary?"))) return;
                     name = hash = "";
                     original = "[]";
                     tree = [];
@@ -510,7 +531,7 @@
                 });
             },"epse-accent");
             invalidate();
-            box.append(file,mode,text,button("プレビュー", () => run(async () => {
+            box.append(file,mode,text,button(t("プレビュー", "Preview"), () => run(async () => {
                 invalidate();
                 parsed = (await request("parse",{text:text.value})).tree;
                 const show = items => items.forEach(i => {
@@ -521,9 +542,10 @@
                 });
                 show(parsed);
                 apply.disabled = false;
-                tell("取込予定 " + entries(parsed).filter(e => !group(e.item)).length + " タグ" +
-                    (mode.value === "replace" ? "（現在の辞書を置換）" : ""));
-            })),apply,button("閉じる",close),preview);
+                const count = entries(parsed).filter(e => !group(e.item)).length;
+                const replacement = mode.value === "replace" ? t("（現在の辞書を置換）", " (replaces the current dictionary)") : "";
+                tell(t(`取込予定 ${count} タグ${replacement}`, `${count} tags ready to import${replacement}`));
+            })),apply,button(t("閉じる", "Close"),close),preview);
             bar.inert = layout.inert = true;
             message.after(box);
             text.focus();

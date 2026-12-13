@@ -38,35 +38,41 @@ def _local(host):
     return (getattr(address, "ipv4_mapped", None) or address).is_loopback
 
 
+def _japanese():
+    locale = str(getattr(shared.opts, "localization", "")).strip().casefold()
+    return bool(re.match(r"^(?:(?:ja|japanese)(?:$|[-_. (])|日本語)", locale))
+
+
 def _dispatch(payload: str, request: gr.Request):
     reply = {"id": None}
     try:
         message = json.loads(payload)
         if not isinstance(message, dict):
-            raise ValueError("リクエストの形式が正しくありません。")
+            raise ValueError(_module.t("リクエストの形式が正しくありません。", "Invalid request format."))
         reply["id"] = message.get("id")
         if _conflict():
-            raise ValueError("既存の Easy Prompt Selector を無効にして WebUI を再起動してください。")
+            raise ValueError(_module.t("既存の Easy Prompt Selector を無効にして WebUI を再起動してください。", "Disable the old Easy Prompt Selector and restart the WebUI."))
         if message.get("op") in ("save", "restore"):
             origin = request.headers.get("origin")
             if not _local(request.client.host) or (origin and not _local(urlsplit(origin).hostname)):
-                raise ValueError("辞書の保存と復元は localhost から操作してください。")
+                raise ValueError(_module.t("辞書の保存と復元は localhost から操作してください。", "Use localhost to save or restore dictionaries."))
         with _lock:
             reply["data"] = _store.handle(message)
     except ValueError as error:
         reply["error"] = str(error)
     except Exception:
         _log.exception("Dictionary operation failed")
-        reply["error"] = "辞書を処理できませんでした。WebUI のログを確認してください。"
+        reply["error"] = _module.t("辞書を処理できませんでした。WebUI のログを確認してください。", "Could not process the dictionary. Check the WebUI log.")
     return json.dumps(reply, ensure_ascii=False)
 
 
 def _settings():
     opts = shared.opts
     default = getattr(opts, "eps_neo_enable_save_raw_prompt_to_pnginfo", getattr(opts, "eps_enable_save_raw_prompt_to_pnginfo", False))
+    label = "展開前のプロンプトを PNG 情報に保存する" if _japanese() else "Save the unexpanded prompt in PNG info"
     opts.add_option(
         "eps_edit_save_raw_prompt",
-        shared.OptionInfo(default, "展開前のプロンプトを PNG 情報に保存する", section=("eps_edit", "Easy Prompt Selector Edit")),
+        shared.OptionInfo(default, label, section=("eps_edit", "Easy Prompt Selector Edit")),
     )
 
 
@@ -134,8 +140,10 @@ class Script(scripts.Script):
     def ui(self, is_img2img):
         if is_img2img:
             return None
+        _module.japanese = _japanese()
+        language = "epse-lang-ja" if _module.japanese else "epse-lang-en"
         # Mounted but hidden by CSS. Do not include editor data in generation args.
-        with gr.Group(elem_id="epse-bridge"):
+        with gr.Group(elem_id="epse-bridge", elem_classes=[language]):
             source = gr.Textbox(elem_id="epse-request", show_label=False, interactive=True)
             submit = gr.Button("Easy Prompt Selector Edit", elem_id="epse-submit")
             result = gr.Textbox(elem_id="epse-response", show_label=False, interactive=False)

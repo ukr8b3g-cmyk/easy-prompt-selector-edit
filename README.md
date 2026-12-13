@@ -6,7 +6,7 @@ A fork of [Easy Prompt Selector](https://github.com/blue-pen5805/sdweb-easy-prom
 
 ## Screenshots
 
-The included **Example** dictionary is shown in a standalone Gradio session.
+The included **Example** dictionary is shown in a standalone Gradio session with Japanese labels.
 
 **Select tags**
 
@@ -20,20 +20,22 @@ The included **Example** dictionary is shown in a standalone Gradio session.
 
 1. If you already use Easy Prompt Selector or Easy Prompt Selector Neo, disable the old extension in the **Extensions** tab. Keep its YAML files for migration.
 2. Under **Extensions → Install from URL**, enter `https://github.com/ukr8b3g-cmyk/easy-prompt-selector-edit.git` and install.
-3. Restart the WebUI. In **txt2img**, click **タグを選択** (Select Tags) and choose the included **Example** dictionary.
+3. Restart the WebUI. In **txt2img**, click **Select Tags** (タグを選択 in Japanese) and choose the included **Example** dictionary.
 
 For a manual install, extract the [release source ZIP](https://github.com/ukr8b3g-cmyk/easy-prompt-selector-edit/releases/latest) into the WebUI's `extensions/` directory. Check that `style.css` and the `scripts/` folder are directly inside the extension folder.
 
-To migrate your dictionaries, copy the old extension's `tags/*.yml` files into this extension's `tags/` folder, then click **↻** beside **タグを選択**. Keep a copy of your dictionaries before updating. The ZIP includes a sample dictionary.
+To migrate your dictionaries, copy the old extension's `tags/*.yml` files into this extension's `tags/` folder, then click **↻** beside **Select Tags**. Keep a copy of your dictionaries before updating. The ZIP includes a sample dictionary.
 
 ## Use
 
 - Click a tag to append it. Right-click to remove it. To send a tag to the negative prompt, use the negative prompt checkbox or hold Ctrl or Cmd.
 - Clicking a category heading inserts a reference such as `@Example:Lighting@`. The extension chooses a tag from that category at generation time.
-- Click **編集** (Edit), then click a tag to open its fields under the row. Use **＋タグ** or **＋分類** to add items. You can also search, duplicate, move, and reorder entries before saving with **保存** (Save).
-- Use **YAML取込** (Import YAML) to preview a pasted or uploaded dictionary before adding it to your draft. Use **広く表示** (Expand) when organising a large dictionary.
+- Click **Edit**, then click a tag to open its fields under the row. Use **+ Tag** or **+ Category** to add items. You can also search, duplicate, move, and reorder entries before clicking **Save**.
+- Use **Import YAML** to preview a pasted or uploaded dictionary before adding it to your draft. Use **Expand** when organising a large dictionary.
 
-The editor UI uses Japanese labels. Saving and restoring dictionaries require a local browser connection to the WebUI through `127.0.0.1` or `localhost`.
+The editor follows the WebUI's **Localization** setting. It uses Japanese when the WebUI is set to Japanese, and English for all other settings, including **None**. Tag labels and prompt text stay as written in the dictionary. Restart the WebUI after changing the localization.
+
+Saving and restoring dictionaries require a local browser connection to the WebUI through `127.0.0.1` or `localhost`.
 
 ## Compatibility and license
 
@@ -49,7 +51,7 @@ Forge Neo・reForge向けの [Easy Prompt Selector](https://github.com/blue-pen5
 
 ### 画面例
 
-同梱の **Example** 辞書を、分離したGradio環境で開いた画面です。
+同梱の **Example** 辞書を、分離したGradio環境で日本語表示にした画面です。
 
 **通常のタグ選択**
 
@@ -63,7 +65,7 @@ Forge Neo・reForge向けの [Easy Prompt Selector](https://github.com/blue-pen5
 
 1. Easy Prompt SelectorやEasy Prompt Selector Neoを使っている場合は、**Extensions**タブで旧版を無効にします。引き継ぐYAMLは保管してください。
 2. **Extensions → Install from URL** に `https://github.com/ukr8b3g-cmyk/easy-prompt-selector-edit.git` を入力して導入します。
-3. WebUIを再起動し、**txt2img** の［タグを選択］から、同梱の **Example** 辞書を開きます。
+3. WebUIを再起動し、**txt2img** の［タグを選択］（英語表示では **Select Tags**）から、同梱の **Example** 辞書を開きます。
 
 手動導入では、[リリースのソースZIP](https://github.com/ukr8b3g-cmyk/easy-prompt-selector-edit/releases/latest)をWebUIの `extensions/` に展開します。拡張フォルダーの直下に `style.css` と `scripts/` があることを確認してください。
 
@@ -76,7 +78,9 @@ Forge Neo・reForge向けの [Easy Prompt Selector](https://github.com/blue-pen5
 - ［編集］を押してタグを選ぶと、その行のすぐ下に編集欄が開きます。［＋タグ］や［＋分類］で追加でき、検索・複製・移動・並べ替えをしたあと［保存］で確定します。
 - ［YAML取込］では貼り付けた内容やファイルをプレビューして、下書きに反映できます。件数の多い辞書を整理する場合は［広く表示］を使えます。
 
-編集画面は日本語表記です。辞書を保存・復元するときは、ブラウザーから `127.0.0.1` または `localhost` でWebUIを開いてください。
+編集画面はWebUIのロケール設定（**Localization**）に連動します。日本語設定では日本語、それ以外や **None** では英語です。辞書のタグ名や挿入文字列はそのまま表示します。ロケール変更後はWebUIを再起動してください。
+
+辞書を保存・復元するときは、ブラウザーから `127.0.0.1` または `localhost` でWebUIを開いてください。
 
 ### 対応環境とライセンス
 
