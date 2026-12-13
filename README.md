@@ -4,6 +4,18 @@
 
 A fork of [Easy Prompt Selector](https://github.com/blue-pen5805/sdweb-easy-prompt-selector) for Forge Neo and reForge. Add reusable tags to your prompt and edit their labels, text, and categories directly in txt2img.
 
+## Screenshots
+
+The included **Example** dictionary is shown in a standalone Gradio session.
+
+**Select tags**
+
+![Example dictionary in normal mode with its Lighting and Composition tag groups](docs/tag-selection.png)
+
+**Edit a tag in place**
+
+![Soft daylight selected, with its label and prompt text fields below the tag row in the Lighting group](docs/inline-tag-editor.png)
+
 ## Install
 
 1. If you already use Easy Prompt Selector or Easy Prompt Selector Neo, disable the old extension in the **Extensions** tab. Keep its YAML files for migration.
@@ -34,6 +46,18 @@ The original project is [Easy Prompt Selector by blue-pen5805](https://github.co
 [English](#easy-prompt-selector-edit)
 
 Forge Neo・reForge向けの [Easy Prompt Selector](https://github.com/blue-pen5805/sdweb-easy-prompt-selector) のフォークです。タグをボタンでプロンプトに追加し、表示名・挿入する文字列・分類をtxt2img上で編集できます。
+
+### 画面例
+
+同梱の **Example** 辞書を、分離したGradio環境で開いた画面です。
+
+**通常のタグ選択**
+
+![照明と構図の分類からタグを選べる通常画面](docs/tag-selection.png)
+
+**タグを選んでその場で編集**
+
+![Soft daylightを選ぶと、同じ分類のタグの行のすぐ下に表示名と挿入する文字列の編集欄が開く](docs/inline-tag-editor.png)
 
 ### 導入
 
