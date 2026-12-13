@@ -1,4 +1,5 @@
-# Byte-compiled / optimized / DLL files
 __pycache__/
-
-tags/**
+*.py[cod]
+/eps_edit_backups/
+/tags/*
+!/tags/Example.yml
